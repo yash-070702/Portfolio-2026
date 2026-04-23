@@ -1,0 +1,61 @@
+.hero-ctas {
+  display: none;
+}
+
+@media only screen and (min-width: 1025px) {
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    left: 62%;
+    opacity: 1;
+    pointer-events: auto;
+    position: fixed;
+    top: calc(51% + 120px);
+    transform: translateY(-50%);
+    transition: opacity 0.2s ease;
+    z-index: 10001;
+  }
+
+  .hero-ctas-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hero-ctas button {
+    appearance: none;
+    background: transparent;
+    border: 1px solid rgba(94, 234, 212, 0.45);
+    border-radius: 8px;
+    color: #eae5ec;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 10px 16px;
+    text-transform: uppercase;
+    transition: 0.25s ease;
+  }
+
+  .hero-ctas button:first-child {
+    background: var(--accentColor);
+    color: var(--backgroundColor);
+  }
+
+  .hero-ctas button:hover {
+    background: rgba(94, 234, 212, 0.14);
+    border-color: var(--accentColor);
+    color: var(--accentColor);
+  }
+
+  .hero-ctas button:first-child:hover {
+    background: #99f6e4;
+    color: var(--backgroundColor);
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .hero-ctas {
+    left: 64%;
+  }
+}

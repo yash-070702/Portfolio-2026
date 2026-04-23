@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#050810"/>
+  <g fill="none" stroke="#5eead4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 22 86 35v26L64 74 42 61V35l22-13Z"/>
+    <path d="M86 35 108 48v26L86 87 64 74"/>
+    <path d="M42 35 20 48v26l22 13 22-13"/>
+    <path d="M42 87v-26M86 87V61M64 74v30"/>
+  </g>
+  <text x="64" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#eae5ec">OPENAI</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#050810"/>
+  <path d="M34 34h60v60H34z" fill="none" stroke="#5eead4" stroke-width="8"/>
+  <circle cx="34" cy="34" r="12" fill="#22d3ee"/>
+  <circle cx="94" cy="34" r="12" fill="#5eead4"/>
+  <circle cx="34" cy="94" r="12" fill="#5eead4"/>
+  <circle cx="94" cy="94" r="12" fill="#22d3ee"/>
+  <path d="M44 44l40 40M84 44 44 84" stroke="#eae5ec" stroke-width="7" stroke-linecap="round"/>
+  <text x="64" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#eae5ec">LANGGRAPH</text>
+</svg>
