@@ -60,7 +60,7 @@ const SectionSnapper = () => {
     };
 
     const onWheel = (event: WheelEvent) => {
-      if (window.innerWidth <= 1024 || Math.abs(event.deltaY) < 18) return;
+      if (window.innerWidth < 1280 || Math.abs(event.deltaY) < 18) return;
 
       const sections = getSections();
       if (!sections.length || isSnapping.current) return;
@@ -84,7 +84,7 @@ const SectionSnapper = () => {
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (window.innerWidth <= 1024 || isSnapping.current) return;
+      if (window.innerWidth < 1280 || isSnapping.current) return;
 
       const directionKeys: Record<string, number> = {
         ArrowDown: 1,

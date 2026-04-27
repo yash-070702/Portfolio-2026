@@ -1,11 +1,62 @@
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
 import "./styles/Contact.css";
 
+const socialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/yash-070702",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://linkedin.com/in/yash-kumar-aggarwal-519658265/",
+  },
+  {
+    label: "Portfolio",
+    href: "https://portfolio-2-git-main-yash-kumar-aggarwals-projects.vercel.app/",
+  },
+];
+
+const quickFacts = [
+  {
+    title: "Email",
+    value: "yashaggarwal2002.ya@gmail.com",
+    href: "mailto:yashaggarwal2002.ya@gmail.com",
+  },
+  {
+    title: "Phone",
+    value: "+91-8273230778",
+    href: "tel:+918273230778",
+  },
+  {
+    title: "Education",
+    value: "B.Tech CSE, KIET Group of Institutions - 8.85 CGPA",
+  },
+  {
+    title: "Availability",
+    value: "Open to full-time software roles and backend/full-stack opportunities",
+  },
+];
+
 const Contact = () => {
   return (
-    <div className="contact-section section-container" id="contact">
+    <section className="contact-section section-container" id="contact">
       <div className="contact-container">
-        <h3>Contact</h3>
+        <div className="contact-hero">
+          <div className="contact-heading">
+            <p>Contact</p>
+            <h2>
+              Let&apos;s build something <span>useful</span>
+            </h2>
+          </div>
+          <div className="contact-copy">
+            <p>
+              I enjoy building clean full-stack products, production-ready APIs,
+              and AI-driven workflows. Reach out for software engineering roles,
+              freelance work, or product collaborations.
+            </p>
+          </div>
+        </div>
+
         <div className="contact-actions">
           <a href="mailto:yashaggarwal2002.ya@gmail.com" data-cursor="disable">
             Email Me <MdArrowOutward />
@@ -27,77 +78,50 @@ const Contact = () => {
             LinkedIn <MdArrowOutward />
           </a>
         </div>
-        <div className="contact-flex">
-          <div className="contact-box">
-            <h4>Connect</h4>
-            <p>
+
+        <div className="contact-grid">
+          <div className="contact-facts">
+            {quickFacts.map((item) => (
+              <div className="contact-fact" key={item.title}>
+                <span>{item.title}</span>
+                {item.href ? (
+                  <a href={item.href} data-cursor="disable">
+                    {item.value}
+                  </a>
+                ) : (
+                  <p>{item.value}</p>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="contact-links">
+            <span className="contact-links-label">Find me online</span>
+            {socialLinks.map((item) => (
               <a
-                href="mailto:yashaggarwal2002.ya@gmail.com"
+                key={item.label}
+                href={item.href}
                 target="_blank"
                 rel="noreferrer"
                 data-cursor="disable"
+                className="contact-social"
               >
-                yashaggarwal2002.ya@gmail.com
+                {item.label} <MdArrowOutward />
               </a>
-            </p>
-            <p>+91-8273230778</p>
-            <h4>Education</h4>
-            <p>
-              B.Tech Computer Science Engineering, KIET Group of Institutions -
-              8.85 CGPA, 2022-2026
-            </p>
-            <p>Senior Secondary School, Lord Mahavira Academy - 93%, 2021</p>
-          </div>
-          <div className="contact-box">
-            <h4>Social</h4>
-            <a
-              href="https://github.com/yash-070702"
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              GitHub <MdArrowOutward />
-            </a>
-            <a
-              href="https://linkedin.com/in/yash-kumar-aggarwal-519658265/"
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              LinkedIn <MdArrowOutward />
-            </a>
-            <a
-              href="https://portfolio-2-git-main-yash-kumar-aggarwals-projects.vercel.app/"
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Portfolio <MdArrowOutward />
-            </a>
-            <a
-              href="mailto:yashaggarwal2002.ya@gmail.com"
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Email <MdArrowOutward />
-            </a>
-          </div>
-          <div className="contact-box">
-            <h2>
-              Designed and Developed <br /> by <span>Yash Aggarwal</span>
-            </h2>
-            <h5>
-              <MdCopyright /> 2026
-            </h5>
+            ))}
           </div>
         </div>
+
+        <div className="contact-footer">
+          <h3>
+            Designed and developed by <span>Yash Aggarwal</span>
+          </h3>
+          <p>
+            <MdCopyright /> 2026
+          </p>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -26,15 +26,13 @@ const WhatIDo = () => {
   }, []);
   return (
     <div className="whatIDO">
-      <div className="what-box">
-        <h2 className="title">
-          W<span className="hat-h2">HAT</span>
-          <div>
-            I<span className="do-h2"> DO</span>
-          </div>
+      <div className="what-heading">
+        <p>Services</p>
+        <h2>
+          What I <span>Do</span>
         </h2>
       </div>
-      <div className="what-box">
+      <div className="what-box what-box-full">
         <div className="what-box-in">
           <div className="what-border2">
             <svg width="100%">

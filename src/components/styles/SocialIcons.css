@@ -101,3 +101,47 @@ div.resume-button span {
     margin-top: -1.5px;
   }
 }
+
+@media screen and (max-width: 1024px) {
+  .resume-button {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .social-icons {
+    gap: 15px;
+  }
+
+  .social-icons a {
+    font-size: 24px;
+  }
+
+  .resume-button {
+    font-size: 16px;
+    line-height: 16px;
+  }
+
+  div.resume-button span {
+    font-size: 18px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .social-icons {
+    gap: 10px;
+  }
+
+  .social-icons a {
+    font-size: 20px;
+  }
+
+  .resume-button {
+    font-size: 14px;
+    line-height: 14px;
+  }
+
+  div.resume-button span {
+    font-size: 16px;
+  }
+}

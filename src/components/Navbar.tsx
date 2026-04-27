@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
@@ -10,6 +10,8 @@ gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
 export let smoother: ScrollSmoother;
 
 const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   useEffect(() => {
     smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
@@ -28,6 +30,7 @@ const Navbar = () => {
     links.forEach((elem) => {
       let element = elem as HTMLAnchorElement;
       element.addEventListener("click", (e) => {
+        setMenuOpen(false);
         if (window.innerWidth > 1024) {
           e.preventDefault();
           let elem = e.currentTarget as HTMLAnchorElement;
@@ -37,12 +40,15 @@ const Navbar = () => {
       });
     });
     window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) {
+        setMenuOpen(false);
+      }
       ScrollSmoother.refresh(true);
     });
   }, []);
   return (
     <>
-      <div className="header">
+      <div className={`header ${menuOpen ? "header-menu-open" : ""}`}>
         <a href="/#" className="navbar-title" data-cursor="disable">
           YA
         </a>
@@ -55,7 +61,19 @@ const Navbar = () => {
         >
           <FaLinkedinIn /> LinkedIn
         </a>
-        <ul>
+        <button
+          type="button"
+          className={`navbar-toggle ${menuOpen ? "navbar-toggle-open" : ""}`}
+          aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((prev) => !prev)}
+          data-cursor="disable"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul className={menuOpen ? "navbar-menu-open" : ""}>
           <li>
             <a data-href="#about" href="#about">
               <HoverLinks text="ABOUT" />

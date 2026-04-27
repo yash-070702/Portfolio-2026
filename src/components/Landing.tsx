@@ -28,6 +28,7 @@ const Landing = ({ children }: PropsWithChildren) => {
               <span>AGGARWAL</span>
             </h1>
           </div>
+          <div className="landing-visual">{children}</div>
           <div className="landing-info">
             <h3>Full Stack Developer</h3>
             <h2 className="landing-info-h2">Agentic AI Developer</h2>
@@ -46,7 +47,6 @@ const Landing = ({ children }: PropsWithChildren) => {
             </div>
           </div>
         </div>
-        {children}
       </div>
     </>
   );

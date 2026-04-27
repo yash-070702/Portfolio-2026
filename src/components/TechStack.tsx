@@ -12,30 +12,31 @@ import {
 } from "@react-three/rapier";
 
 const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  "/images/react2.webp",
-  "/images/next2.webp",
-  "/images/node2.webp",
-  "/images/express.webp",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
-  "/images/typescript.webp",
-  "/images/javascript.webp",
-  "/images/cplusplus.svg",
-  "/images/python.svg",
-  "/images/langchain.svg",
-  "/images/langgraph.svg",
-  "/images/openai.svg",
-  "/images/graphql.svg",
-  "/images/tailwind.svg",
-  "/images/fastapi.svg",
+const techItems = [
+  { image: "/images/react2.webp", label: "React" },
+  { image: "/images/next2.webp", label: "Next.js" },
+  { image: "/images/node2.webp", label: "Node.js" },
+  { image: "/images/express.webp", label: "Express" },
+  { image: "/images/mongo.webp", label: "MongoDB" },
+  { image: "/images/mysql.webp", label: "MySQL" },
+  { image: "/images/typescript.webp", label: "TypeScript" },
+  { image: "/images/javascript.webp", label: "JavaScript" },
+  { image: "/images/cplusplus.svg", label: "C++" },
+  { image: "/images/python.svg", label: "Python" },
+  { image: "/images/langchain.svg", label: "LangChain" },
+  { image: "/images/langgraph.svg", label: "LangGraph" },
+  { image: "/images/openai.svg", label: "OpenAI" },
+  { image: "/images/graphql.svg", label: "GraphQL" },
+  { image: "/images/tailwind.svg", label: "Tailwind CSS" },
+  { image: "/images/fastapi.svg", label: "FastAPI" },
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
+const textures = techItems.map((item) => textureLoader.load(item.image));
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
 const spheres = [...Array(30)].map(() => ({
   scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
+  techIndex: Math.floor(Math.random() * techItems.length),
 }));
 
 type SphereProps = {
@@ -44,6 +45,8 @@ type SphereProps = {
   r?: typeof THREE.MathUtils.randFloatSpread;
   material: THREE.MeshPhysicalMaterial;
   isActive: boolean;
+  label: string;
+  onHover: (label: string | null) => void;
 };
 
 function SphereGeo({
@@ -52,6 +55,8 @@ function SphereGeo({
   r = THREE.MathUtils.randFloatSpread,
   material,
   isActive,
+  label,
+  onHover,
 }: SphereProps) {
   const api = useRef<RapierRigidBody | null>(null);
 
@@ -94,6 +99,8 @@ function SphereGeo({
         geometry={sphereGeometry}
         material={material}
         rotation={[0.3, 1, 1]}
+        onPointerOver={() => onHover(label)}
+        onPointerOut={() => onHover(null)}
       />
     </RigidBody>
   );
@@ -134,6 +141,7 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
 
 const TechStack = () => {
   const [isActive, setIsActive] = useState(false);
+  const [hoveredTech, setHoveredTech] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -177,6 +185,9 @@ const TechStack = () => {
   return (
     <div className="techstack">
       <h2> My Techstack</h2>
+      <div className={`techstack-label ${hoveredTech ? "techstack-label-active" : ""}`}>
+        {hoveredTech ?? "Hover an icon"}
+      </div>
 
       <Canvas
         shadows
@@ -196,13 +207,15 @@ const TechStack = () => {
         />
         <directionalLight position={[0, 5, -4]} intensity={2} />
         <Physics gravity={[0, 0, 0]}>
-          <Pointer isActive={isActive} />
+          <Pointer isActive={isActive && !hoveredTech} />
           {spheres.map((props, i) => (
             <SphereGeo
               key={i}
-              {...props}
-              material={materials[Math.floor(Math.random() * materials.length)]}
+              scale={props.scale}
+              material={materials[props.techIndex]}
               isActive={isActive}
+              label={techItems[props.techIndex].label}
+              onHover={setHoveredTech}
             />
           ))}
         </Physics>

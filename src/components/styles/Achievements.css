@@ -40,6 +40,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  width: 100%;
 }
 
 .achievement-item {
@@ -107,7 +108,41 @@
   }
 }
 
-@media only screen and (min-width: 1025px) {
+@media only screen and (max-width: 640px) {
+  .achievements-section {
+    width: calc(100% - 24px);
+  }
+
+  .achievements-heading h2 {
+    font-size: 28px;
+    line-height: 1.05;
+  }
+
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .achievement-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-right: 0;
+    min-height: auto;
+    padding: 20px 16px;
+  }
+
+  .achievement-item:nth-last-child(-n + 2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .achievement-item:last-child {
+    border-bottom: 0;
+  }
+
+  .achievement-item strong {
+    font-size: 30px;
+  }
+}
+
+@media only screen and (min-width: 1280px) {
   .achievements-section {
     box-sizing: border-box;
     display: flex;
@@ -116,6 +151,7 @@
     margin: 0 0 0 auto;
     min-height: var(--vh);
     padding-left: 40%;
+    padding-right: clamp(32px, 6vw, 120px);
     width: 100%;
   }
 
@@ -132,6 +168,12 @@
 
   .achievements-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: min(100%, 760px);
+  }
+
+  .achievements-heading,
+  .achievements-grid {
+    width: 100%;
   }
 
   .achievement-item {

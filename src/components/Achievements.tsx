@@ -6,8 +6,8 @@ const achievements = [
     label: "DSA problems solved",
   },
   {
-    value: "Top 10",
-    label: "Hackhound 2.0 and Innotech 3.0 finalist",
+    value: "0.06%",
+    label: "Selected from applicants nationwide for Infosys Power Internship",
   },
   {
     value: "70+",
